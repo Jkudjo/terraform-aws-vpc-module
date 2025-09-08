@@ -1,0 +1,51 @@
+# =============================================================================
+# Docker Compose for Terraform AWS VPC Module
+# =============================================================================
+
+version: '3.8'
+
+services:
+  terraform-vpc:
+    build: .
+    image: ghcr.io/jkudjo/terraform-aws-vpc-module:latest
+    container_name: terraform-vpc-module
+    volumes:
+      - .:/workspace
+      - ~/.aws:/root/.aws:ro  # Mount AWS credentials
+    environment:
+      - AWS_REGION=${AWS_REGION:-us-west-2}
+      - TF_VAR_name_prefix=${TF_VAR_name_prefix:-docker-test}
+    working_dir: /workspace
+    command: ["terraform", "plan"]
+    profiles:
+      - plan
+
+  terraform-vpc-apply:
+    build: .
+    image: ghcr.io/jkudjo/terraform-aws-vpc-module:latest
+    container_name: terraform-vpc-apply
+    volumes:
+      - .:/workspace
+      - ~/.aws:/root/.aws:ro
+    environment:
+      - AWS_REGION=${AWS_REGION:-us-west-2}
+      - TF_VAR_name_prefix=${TF_VAR_name_prefix:-docker-test}
+    working_dir: /workspace
+    command: ["terraform", "apply", "-auto-approve"]
+    profiles:
+      - apply
+
+  terraform-vpc-destroy:
+    build: .
+    image: ghcr.io/jkudjo/terraform-aws-vpc-module:latest
+    container_name: terraform-vpc-destroy
+    volumes:
+      - .:/workspace
+      - ~/.aws:/root/.aws:ro
+    environment:
+      - AWS_REGION=${AWS_REGION:-us-west-2}
+      - TF_VAR_name_prefix=${TF_VAR_name_prefix:-docker-test}
+    working_dir: /workspace
+    command: ["terraform", "destroy", "-auto-approve"]
+    profiles:
+      - destroy

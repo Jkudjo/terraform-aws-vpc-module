@@ -213,6 +213,46 @@ terraform plan
 terraform apply
 ```
 
+## 🐳 Docker Usage
+
+This module is also available as a Docker image for containerized environments:
+
+### Using the Docker Image
+
+```bash
+# Pull the latest image
+docker pull ghcr.io/jkudjo/terraform-aws-vpc-module:latest
+
+# Run Terraform commands
+docker run --rm -v $(pwd):/workspace -v ~/.aws:/root/.aws:ro \
+  ghcr.io/jkudjo/terraform-aws-vpc-module:latest \
+  terraform plan
+```
+
+### Using Docker Compose
+
+```bash
+# Plan deployment
+docker-compose --profile plan up
+
+# Apply configuration
+docker-compose --profile apply up
+
+# Destroy infrastructure
+docker-compose --profile destroy up
+```
+
+### Building Locally
+
+```bash
+# Build the Docker image
+docker build -t terraform-aws-vpc-module .
+
+# Run with your configuration
+docker run --rm -v $(pwd):/workspace -v ~/.aws:/root/.aws:ro \
+  terraform-aws-vpc-module terraform plan
+```
+
 ## 📚 Additional Resources
 
 - [AWS VPC Documentation](https://docs.aws.amazon.com/vpc/)

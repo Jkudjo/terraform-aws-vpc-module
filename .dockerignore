@@ -1,0 +1,49 @@
+# =============================================================================
+# Docker Ignore File
+# =============================================================================
+
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+PROJECTS.md
+PROFILE.md
+LICENSE
+
+# GitHub
+.github/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Build artifacts
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+
+# Examples (keep only basic example)
+examples/advanced/
+examples/complex/
+
+# Test files
+*_test.go
+test/
+tests/
