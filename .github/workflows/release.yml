@@ -1,0 +1,63 @@
+name: 'Release'
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+env:
+  TF_VERSION: '1.6.0'
+
+jobs:
+  release:
+    name: 'Release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup Terraform
+      uses: hashicorp/setup-terraform@v3
+      with:
+        terraform_version: ${{ env.TF_VERSION }}
+
+    - name: Terraform Format
+      run: terraform fmt -check
+
+    - name: Terraform Init
+      run: terraform init
+
+    - name: Terraform Validate
+      run: terraform validate
+
+    - name: Create Release
+      id: create_release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ github.ref }}
+        release_name: Release ${{ github.ref }}
+        draft: false
+        prerelease: false
+
+    - name: Generate Changelog
+      id: changelog
+      run: |
+        echo "## What's Changed" >> $GITHUB_STEP_SUMMARY
+        echo "- Enhanced VPC module with improved security groups" >> $GITHUB_STEP_SUMMARY
+        echo "- Added comprehensive documentation and examples" >> $GITHUB_STEP_SUMMARY
+        echo "- Implemented automated testing with GitHub Actions" >> $GITHUB_STEP_SUMMARY
+        echo "- Added support for VPC Flow Logs" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "## Installation" >> $GITHUB_STEP_SUMMARY
+        echo '```hcl' >> $GITHUB_STEP_SUMMARY
+        echo 'module "vpc" {' >> $GITHUB_STEP_SUMMARY
+        echo '  source = "github.com/jkudjo/terraform-aws-vpc-module"' >> $GITHUB_STEP_SUMMARY
+        echo '  name_prefix = "my-app"' >> $GITHUB_STEP_SUMMARY
+        echo '}' >> $GITHUB_STEP_SUMMARY
+        echo '```' >> $GITHUB_STEP_SUMMARY
